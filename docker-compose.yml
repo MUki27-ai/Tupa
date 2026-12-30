@@ -1,0 +1,30 @@
+# Alternativa con Docker: PostgreSQL 17 + la aplicación en http://localhost:4000
+#   docker compose up --build
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tupa
+      POSTGRES_PASSWORD: tupa
+      POSTGRES_DB: tupa
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tupa"]
+      interval: 3s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tupa:tupa@db:5432/tupa
+      JWT_SECRET: cambia-esta-clave-jwt-en-produccion
+      SEAL_SECRET: cambia-esta-clave-de-sellado
+      FRONTEND_URL: http://localhost:4000
+    ports: ["4000:4000"]
+    volumes: [uploads:/app/backend/uploads]
+volumes:
+  pgdata:
+  uploads:

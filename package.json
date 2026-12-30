@@ -1,0 +1,28 @@
+{
+  "name": "tupa-unsaac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma Web para la Optimización de la Gestión del TUPA de la UNSAAC — Desarrollo de Software I 2026-II",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "setup": "npm run db:setup -w backend",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "test": "npm test -w backend",
+    "db:reset": "npm run db:reset -w backend",
+    "dev:red": "concurrently -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend -- --host 0.0.0.0\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "allowScripts": {
+    "@embedded-postgres/linux-x64@17.12.0-beta.19": true
+  }
+}

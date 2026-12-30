@@ -1,0 +1,37 @@
+# Despliegue en Render (Blueprint): un servicio web que sirve la API y el frontend, y una base de datos PostgreSQL.
+# En Render: New > Blueprint > elige el repositorio. Las claves se generan solas.
+services:
+  - type: web
+    name: tupa-unsaac
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=optional && npm run build
+    startCommand: npm run setup && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tupa-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEAL_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: MAIL_MODE
+        value: console
+
+databases:
+  - name: tupa-db
+    plan: free
+    region: oregon
+    databaseName: tupa
+    user: tupa

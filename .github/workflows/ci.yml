@@ -1,0 +1,32 @@
+# Integración continua: en cada push y pull request se instalan dependencias, se ejecutan las pruebas y se compila el frontend.
+name: CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: tupa
+          POSTGRES_PASSWORD: tupa
+          POSTGRES_DB: tupa
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tupa" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://tupa:tupa@localhost:5432/tupa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=optional
+      - run: npm test
+      - run: npm run build
