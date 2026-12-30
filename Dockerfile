@@ -4,7 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --omit=optional
+# --ignore-scripts evita postinstall de opcionales (embedded-postgres); se mantienen opcionales para el binding nativo de rolldown/vite.
+RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build
 
