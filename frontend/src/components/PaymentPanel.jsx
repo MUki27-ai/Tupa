@@ -10,8 +10,10 @@ export default function PaymentPanel({ detail, onPaid }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
-  const p = detail.payment;
-  const expired = p.status === 'expired' || new Date(p.expires_at) < new Date();
+  const [opened, setOpened] = useState(false);
+  const p = detail?.payment;
+  if (!p) return <Alert tone="warning">No se encontró la orden de pago. Recarga la página.</Alert>;
+  const expired = p.status === 'expired' || (p.expires_at && new Date(p.expires_at) < new Date());
 
   async function confirm(e) {
     e.preventDefault();
@@ -72,7 +74,13 @@ export default function PaymentPanel({ detail, onPaid }) {
             {busy && <Spinner />} Generar un código nuevo
           </button>
         ) : (
-          <a href={`/pasarela/${p.payment_code}`} target="_blank" rel="noopener" className="btn btn-quiet mt-4">
+          <a
+            href={`/pasarela/${p.payment_code}`}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-quiet mt-4"
+            onClick={() => setOpened(true)}
+          >
             Abrir la pasarela de pago simulada <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         )}
@@ -81,6 +89,9 @@ export default function PaymentPanel({ detail, onPaid }) {
       <form onSubmit={confirm} className="rounded-md border border-dashed border-line-strong bg-paper/60 p-5">
         <h3 className="text-xl">Ya pagué</h3>
         <p className="mt-1 text-sm text-ink-soft">Escribe el número de operación del comprobante. No necesitas subir el voucher: lo validamos con la recaudación.</p>
+        {!opened && !expired && (
+          <p className="mt-3 text-sm font-medium text-plazo">Primero abre la pasarela, paga y copia el número de operación.</p>
+        )}
         <div className="mt-4">
           <Field label="Número de operación" id="op" hint="8 dígitos" error={error}>
             <input
@@ -95,7 +106,7 @@ export default function PaymentPanel({ detail, onPaid }) {
             />
           </Field>
         </div>
-        <button className="btn btn-primary mt-4 w-full" disabled={busy || op.length < 6 || expired}>
+        <button className="btn btn-primary mt-4 w-full" disabled={busy || op.length < 6 || expired || !opened}>
           {busy && <Spinner />} Validar pago
         </button>
         {expired && <Alert tone="warning" className="mt-3">Genera un código nuevo para poder pagar.</Alert>}

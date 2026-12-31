@@ -31,6 +31,8 @@ export default function PayGateway() {
     }
   }
 
+  const waitingData = !!user && !info.error && !info.data;
+
   return (
     <div className="min-h-dvh bg-[#e9ecef] px-4 py-10">
       <div className="mx-auto max-w-md">
@@ -47,7 +49,7 @@ export default function PayGateway() {
             </div>
           </div>
           <div className="px-6 py-6">
-            {!ready || info.loading ? (
+            {!ready || info.loading || waitingData ? (
               <Loading />
             ) : !user ? (
               <Alert tone="warning" title="Inicia sesión primero">
@@ -73,7 +75,7 @@ export default function PayGateway() {
                     <Copy className="size-4" aria-hidden="true" /> {copied ? 'Copiado' : 'Copiar número'}
                   </button>
                 </div>
-                <p className="mt-5 text-sm text-ink-soft">Vuelve a la pestaña de tu trámite y escribe este número en «Ya pagué».</p>
+                <p className="mt-5 text-sm text-ink-soft">Vuelve a la pestaña de tu trámite y pega este número en «Validar pago».</p>
                 {result.repeated && <p className="mt-2 text-sm text-plazo">Este código ya se había pagado: te mostramos la misma operación.</p>}
               </div>
             ) : (
