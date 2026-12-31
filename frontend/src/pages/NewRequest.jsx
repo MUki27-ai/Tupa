@@ -47,6 +47,7 @@ export default function NewRequest() {
 
   if (proc.loading || detail.loading) return <Loading />;
   if (proc.error) return <div className="mx-auto max-w-3xl px-5 pt-12"><Alert tone="error">{proc.error.message}</Alert></div>;
+  if (detail.error) return <div className="mx-auto max-w-3xl px-5 pt-12"><Alert tone="error">{detail.error.message}</Alert></div>;
   const p = proc.data;
   const d = detail.data;
   const hasDocs = p.requirements.some((r) => r.kind === 'document');
