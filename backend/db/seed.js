@@ -105,7 +105,7 @@ const SCHOOLS = [
 ];
 
 const STUDENTS = [
-  { full_name: 'Lucía Quispe Mamani', code: '200101', dni: '70011223', email: 'lucia@tupa.test', school: SCHOOLS[0], phone: '987654321', whatsapp: true },
+  { full_name: 'Emmi Daniela Huaman Tairo', code: '200101', dni: '70011223', email: 'lucia@tupa.test', school: SCHOOLS[0], phone: '987654321', whatsapp: true },
   { full_name: 'Diego Huamán Ccori', code: '190245', dni: '70022334', email: 'diego@tupa.test', school: SCHOOLS[1], phone: null, whatsapp: false },
   { full_name: 'Valeria Condori Apaza', code: '210377', dni: '70033445', email: 'valeria@tupa.test', school: SCHOOLS[0], phone: '912345678', whatsapp: true },
   { full_name: 'Renzo Mamani Quispe', code: '180512', dni: '70044556', email: 'renzo@tupa.test', school: SCHOOLS[2], phone: null, whatsapp: false },
@@ -114,8 +114,8 @@ const STUDENTS = [
 ];
 
 const STAFF = [
-  ['Rosa Villena Paredes', 'tramite@tupa.test', UTD],
-  ['Jorge Alarcón Benavente', 'academicos@tupa.test', DSA],
+  ['Marcus Geuseppe Meza Zamalloa', 'tramite@tupa.test', UTD],
+  ['Orlando Clemente Lopez', 'academicos@tupa.test', DSA],
   ['Karina Loayza Cusi', 'computo@tupa.test', UCC],
   ['Wilber Chávez Rojas', 'escuela.informatica@tupa.test', EPIIS],
   ['Elena Pacheco Zúñiga', 'facultad.fieeim@tupa.test', FAC],
