@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { homeFor, useAuth } from '../lib/auth.jsx';
-import { Alert, Field, Spinner } from '../components/ui.jsx';
+import { Alert, Field, PasswordInput, Spinner } from '../components/ui.jsx';
 
 const DEMO = [
   ['Estudiante', 'lucia@tupa.test', 'Estudiante123'],
@@ -13,6 +13,7 @@ export default function Login() {
   const { user, login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
@@ -45,7 +46,15 @@ export default function Login() {
             <input id="email" type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required />
           </Field>
           <Field label="Contraseña" id="password">
-            <input id="password" type="password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+            <PasswordInput
+              id="password"
+              visible={showPassword}
+              onToggle={() => setShowPassword((v) => !v)}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
           </Field>
           <button className="btn btn-primary w-full" disabled={busy || !email || !password}>
             {busy && <Spinner />} Ingresar
@@ -71,6 +80,7 @@ export default function Login() {
               >
                 <span className="block font-semibold">{role}</span>
                 <span className="code block text-[0.8rem] text-ink-soft">{e}</span>
+                <span className="code block text-[0.8rem] text-ink-faint">{p}</span>
               </button>
             </li>
           ))}

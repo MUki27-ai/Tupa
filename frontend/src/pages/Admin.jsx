@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { date, money, KIND_LABELS } from '../lib/format.js';
 import { useAuth } from '../lib/auth.jsx';
-import { Alert, Field, Loading, Modal, PageHeader, Spinner, Toast, useFetch } from '../components/ui.jsx';
+import { Alert, Field, Loading, Modal, PageHeader, PasswordInput, Spinner, Toast, useFetch } from '../components/ui.jsx';
 
 const TABS = [
   ['procedures', 'Procedimientos TUPA'],
@@ -331,6 +331,7 @@ const ROLE = { student: 'Estudiante', office: 'Oficina', admin: 'Administración
 
 function UserForm({ initial, offices, onSaved, onClose }) {
   const [f, setF] = useState({ full_name: '', email: '', role: 'office', office_id: '', code: '', dni: '', school: '', is_active: true, password: '', ...initial, ...(initial ? { password: '' } : {}) });
+  const [showPassword, setShowPassword] = useState(false);
   const s = useSave(onSaved);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   return (
@@ -380,7 +381,15 @@ function UserForm({ initial, offices, onSaved, onClose }) {
           </>
         )}
         <Field label={initial?.id ? 'Nueva contraseña' : 'Contraseña'} id="u-pass" hint={initial?.id ? 'Déjala vacía para no cambiarla' : '8 caracteres o más'} error={s.fields.password}>
-          <input id="u-pass" type="password" className="field" value={f.password} onChange={set('password')} required={!initial?.id} autoComplete="new-password" />
+          <PasswordInput
+            id="u-pass"
+            visible={showPassword}
+            onToggle={() => setShowPassword((v) => !v)}
+            value={f.password}
+            onChange={set('password')}
+            required={!initial?.id}
+            autoComplete="new-password"
+          />
         </Field>
       </div>
       <label className="flex items-center gap-2">

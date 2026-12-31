@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, EyeOff, Info, Loader2, XCircle } from 'lucide-react';
 import { deadlineText } from '../lib/format.js';
 
 const STATE_STYLE = {
@@ -111,6 +111,23 @@ export function Field({ label, hint, error, id, children }) {
       ) : (
         hint && <p className="hint">{hint}</p>
       )}
+    </div>
+  );
+}
+
+export function PasswordInput({ id, visible, onToggle, className = '', ...props }) {
+  return (
+    <div className="relative">
+      <input id={id} type={visible ? 'text' : 'password'} className={`field pr-11 ${className}`} {...props} />
+      <button
+        type="button"
+        onClick={onToggle}
+        className="absolute top-1/2 right-1 -translate-y-1/2 rounded p-2 text-ink-soft hover:text-ink"
+        aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        aria-pressed={visible}
+      >
+        {visible ? <EyeOff className="size-4.5" aria-hidden="true" /> : <Eye className="size-4.5" aria-hidden="true" />}
+      </button>
     </div>
   );
 }

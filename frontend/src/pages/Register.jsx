@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
-import { Alert, Field, Spinner } from '../components/ui.jsx';
+import { Alert, Field, PasswordInput, Spinner } from '../components/ui.jsx';
 
 const SCHOOLS = [
   'Escuela Profesional de Ingeniería Informática y de Sistemas',
@@ -26,6 +26,7 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   if (user) return <Navigate to="/mis-tramites" replace />;
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -78,7 +79,15 @@ export default function Register() {
           <input id="email" type="email" className="field" value={form.email} onChange={set('email')} autoComplete="email" {...inv('email')} />
         </Field>
         <Field label="Contraseña" id="password" hint="8 caracteres o más, con letras y números" error={errors.password}>
-          <input id="password" type="password" className="field" value={form.password} onChange={set('password')} autoComplete="new-password" {...inv('password')} />
+          <PasswordInput
+            id="password"
+            visible={showPassword}
+            onToggle={() => setShowPassword((v) => !v)}
+            value={form.password}
+            onChange={set('password')}
+            autoComplete="new-password"
+            {...inv('password')}
+          />
         </Field>
         <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
           <p className="text-sm text-ink-soft">
